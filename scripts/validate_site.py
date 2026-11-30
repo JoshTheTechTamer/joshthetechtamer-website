@@ -96,13 +96,13 @@ assert 'facebook' not in mock.lower() and '<image' not in mock and 'not a real b
 assert 'generic mock-up, not a real business' in pkg
 # What you get: only agreement-backed claims
 feat=re.findall(r'<li class="wp-feat"[^>]*>.*?<h3>(.*?)</h3>',pkg,re.S)
-assert feat==['Looks great on phones and computers','One-tap call &amp; booking buttons','Google Maps &amp; reviews','Your own web address','Hosting for the first year','One round of revisions'],feat
+assert feat==['Looks great on phones and computers','One-tap call &amp; booking buttons','Google Maps &amp; reviews','Your own web address','Hosting with the Care Plan','One round of revisions'],feat
 assert not re.search(r'guarantee|fast[- ]loading|\d+% |#1 ',re.sub(r'<[^>]+>',' ',pkg.split('</head>')[1]),re.I),'no guarantees or invented stats'
 # polished "What costs extra" (wording kept) vs. plain "Without the Care Plan"
 ex=re.search(r'<article class="wp-mini wp-mini--extra".*?</article>',pkg,re.S).group()
 for t in ['Requested changes: $50/hour, with or without the Care Plan. This means new content, new pages, design changes, new services or prices, and new photos.','Website audits: $50/hour']:assert t in ex,t
 assert 'omain renewal' not in ex and 'billed to your account' not in pkg and 'pay it directly' not in pkg,'domain renewal lives on the Care Plan card only'
-assert '<li>After the first year, I handle your yearly domain renewal</li>' in pkg and pkg.count('included in the $800 for the first year')==2 and '<li>Your domain stays yours, registered in your name</li>' in pkg
+assert '<li>I handle your yearly domain renewal</li>' in pkg and pkg.count('included in the $800 for the first year')==0 and '<li>Your domain stays yours, registered in your name</li>' in pkg and '<li>Hosting and your domain included</li>' in pkg and 'hosted free for the first year' not in pkg
 for page in ['website-package.html','rates.html','index.html']:assert not __import__('re').search(r'optional[^<]{0,12}(?:\$25|plan)|Optional ·',(ROOT/page).read_text(),__import__('re').I),('Care Plan is standard, not optional',page)
 # Oct 21, 2026 terms: no $120/year option, no promised hosting/Cloudflare/GitHub accounts or logins on the page
 for gone in ['$120','/year','GitHub','Cloudflare account','transferred to you']:assert gone not in re.sub(r'<script.*?</script>|<!--.*?-->','',pkg,flags=re.S),gone
