@@ -293,6 +293,19 @@ CF_BEACON="<!-- Cloudflare Web Analytics --><script defer src=\"https://static.c
 # Meta Pixel "Tech Tamer Website" (existing pixel 2593358904460834), base code + PageView only.
 # Josh approved the install Nov 10, 2026 (card t2804s11385). Official Meta base snippet, in <head> of every page.
 META_PIXEL='<!-- Meta Pixel Code -->\n<script>\n!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version=\'2.0\';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,\'script\',\n\'https://connect.facebook.net/en_US/fbevents.js\');\nfbq(\'init\', \'2593358904460834\');\nfbq(\'track\', \'PageView\');\n</script>\n<noscript><img height="1" width="1" style="display:none"\nsrc="https://www.facebook.com/tr?id=2593358904460834&ev=PageView&noscript=1"\n></noscript>\n<!-- End Meta Pixel Code -->'
+# Google tag (gtag.js): Google's own snippet uses the GTM-prefixed tag ID GTM-5VKD2VH8
+# loaded via gtag.js (not the classic GTM container / gtm.js snippet), plus the AW destination.
+# Josh approved the conversion-tag install Nov 30, 2026 (card t4088s17405). Do not add the old About Us label.
+GOOGLE_TAG="""<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-5VKD2VH8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'GTM-5VKD2VH8');
+  gtag('config', 'AW-18567600589');
+</script>
+"""
 for file in (ROOT/'templates').glob('*.html'):
  s=apply_header_logo(file.read_text());name=file.name
  s=footer(s)
@@ -383,7 +396,7 @@ for file in (ROOT/'templates').glob('*.html'):
   s=s.replace('I’ll tame promptly on your schedule','Let’s find a time to tame your tech.')
   s=s.replace('This prepares a message in your email app. Review it and press Send there to get in touch.','Tell me what you need and how you’d like me to get back to you. We’ll arrange the next step together.')
   s=re.sub(r'<form id="request-form".*?</form>',form,s)
-  s=s.replace('<script src="assets/site.js?v=20261113-pixel1" defer></script>','<script src="assets/site.js?v=20261113-pixel1" defer></script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTechTamerTurnstile" async defer></script>',1)
+  s=s.replace('<script src="assets/site.js?v=20261130-gads1" defer></script>','<script src="assets/site.js?v=20261130-gads1" defer></script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTechTamerTurnstile" async defer></script>',1)
  if name=='rates.html':
   s=s.replace('or prepare an email request on the Contact page','or send an inquiry on the Contact page')
   extra='<details><summary>What should I have ready for a visit?</summary><p>Keep the device and its usual cables available. If signing in is needed, you can enter your password yourself. Share your location and a brief description when arranging the visit.</p></details><details><summary>How are travel and payment details handled?</summary><p>Share your location when you request help. Ask Josh to confirm any travel charges, minimum billing, and payment arrangements before your visit.</p></details>'
@@ -417,6 +430,8 @@ for file in (ROOT/'templates').glob('*.html'):
  s=redesign(s,name)
  if 'static.cloudflareinsights.com/beacon.min.js' not in s:
   assert '</body>' in s,('missing body close',name);s=s.replace('</body>',CF_BEACON+'</body>',1)
+ if 'gtag/js?id=GTM-5VKD2VH8' not in s:
+  assert s.count('</head>')==1,('head close',name);s=s.replace('</head>',GOOGLE_TAG+'</head>',1)
  if 'fbq(' not in s:
   assert s.count('</head>')==1,('head close',name);s=s.replace('</head>',META_PIXEL+'</head>',1)
  s=keep_hyphens(s)

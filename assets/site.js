@@ -5,7 +5,8 @@ function track(event,params={}){if(!preview&&typeof window.gtag==='function')win
 /* Meta Pixel events (Nov 13, 2026, MARA-META-PIXEL-PLAN-20261113). Uses the existing pixel 2593358904460834 from the page head.
    No-op if fbq is missing (ad blockers). Events carry only a label, never form values. */
 function ttTrack(ev,params){if(typeof window.fbq==='function'){window.fbq('track',ev,params||{})}}
-document.addEventListener('click',e=>{const a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;const h=(a.getAttribute('href')||'').trim().toLowerCase();if(h.startsWith('tel:'))ttTrack('Contact',{method:'phone'});else if(h.startsWith('sms:'))ttTrack('Contact',{method:'text'})},true);
+function ttGads(label){if(typeof window.gtag==='function'){window.gtag('event','conversion',{'send_to':'AW-18567600589/'+label,'transport_type':'beacon'})}}
+document.addEventListener('click',e=>{const a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;const h=(a.getAttribute('href')||'').trim().toLowerCase();if(h.startsWith('tel:')){ttTrack('Contact',{method:'phone'});ttGads('1RhtCOu_zsIdEM2z3JVF')}else if(h.startsWith('sms:')){ttTrack('Contact',{method:'text'});ttGads('DaNiCO6_zsIdEM2z3JVF')}},true);
 if(/^\/website-package(?:\.html)?\/?$/.test(location.pathname))ttTrack('ViewContent',{content_name:'website-package'});
 const form=document.querySelector('#request-form');
 if(form){
@@ -31,6 +32,7 @@ if(form){
    const out=await res.json().catch(()=>({}));
    if(!res.ok||out.ok!==true)throw new Error(out.error||'send_failed');
    ttTrack('Lead',{content_name:'request-form'});
+   ttGads('Yo8FCPG_zsIdEM2z3JVF');
    const first=value('name').split(/\s+/)[0];
    form.querySelectorAll('input,select,textarea,button').forEach(el=>{if(el!==button)el.disabled=true});
    if(holder)holder.hidden=true;

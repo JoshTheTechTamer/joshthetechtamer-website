@@ -376,4 +376,20 @@ assert _comp(['still'])==_comp(LAYERS),'header layers at rest must equal the sti
 assert Image.open(ROOT/'assets/header/still.png').getpalette() and all(Image.open(ROOT/f'assets/header/{n}.png').mode=='P' for n in LAYERS+['still'])
 print('PASS: header animation (still-first stage on every page, layers == still at rest, payload',sum(sizes[n] for n in LAYERS)+len(ha_js.encode()),'B after load).')
 
+# ---- Google Ads conversion tag (Nov 30, 2026): gtag.js with GTM-5VKD2VH8 + AW-18567600589; no classic GTM container, no old About Us label ----
+_sitejs=(ROOT/'assets/site.js').read_text()
+assert "function ttGads(label){if(typeof window.gtag==='function'){window.gtag('event','conversion',{'send_to':'AW-18567600589/'+label,'transport_type':'beacon'})}}" in _sitejs
+assert "ttGads('1RhtCOu_zsIdEM2z3JVF')" in _sitejs and "ttGads('DaNiCO6_zsIdEM2z3JVF')" in _sitejs
+assert "ttTrack('Lead',{content_name:'request-form'});\n   ttGads('Yo8FCPG_zsIdEM2z3JVF');" in _sitejs
+assert 'KxmzCK6N47UdEM2z3JVF' not in _sitejs
+for f in sorted(ROOT.glob('*.html')):
+ page=f.read_text();head=page[:page.index('</head>')]
+ assert 'https://www.googletagmanager.com/gtag/js?id=GTM-5VKD2VH8' in head,('missing Google tag',f.name)
+ assert "gtag('config', 'GTM-5VKD2VH8')" in head and "gtag('config', 'AW-18567600589')" in head,('missing gtag config',f.name)
+ assert 'googletagmanager.com/gtm.js' not in page and 'KxmzCK6N47UdEM2z3JVF' not in page,('forbidden tag',f.name)
+ assert 'assets/site.js?v=20261130-gads1' in head,('site.js cache buster',f.name)
+priv=(ROOT/'privacy.html').read_text()
+assert 'This site uses the Google tag (Google Ads) to measure calls, texts, and form submissions.' in priv
+print('PASS: Google Ads gtag.js + AW config on every page, conversion events in site.js, privacy line present.')
+
 print('PASS: HTML nesting, internal links/anchors, headings, images, structured data, all six kit links, review ratings and deployment exclusions.')
