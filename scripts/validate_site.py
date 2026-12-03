@@ -103,6 +103,8 @@ ex=re.search(r'<article class="wp-mini wp-mini--extra".*?</article>',pkg,re.S).g
 for t in ['Requested changes: $50/hour, with or without the Care Plan. This means new content, new pages, design changes, new services or prices, and new photos.','Website audits: $50/hour']:assert t in ex,t
 assert 'omain renewal' not in ex and 'billed to your account' not in pkg and 'pay it directly' not in pkg,'domain renewal lives on the Care Plan card only'
 assert '<li>I handle your yearly domain renewal</li>' in pkg and pkg.count('included in the $800 for the first year')==0 and '<li>Your domain stays yours, registered in your name</li>' in pkg and '<li>Hosting and your domain included</li>' in pkg and 'hosted free for the first year' not in pkg
+assert '<li>An email address at your own domain (like you@yourbusiness.com)</li>' in pkg
+assert '<li>An email address at your own domain (like you@yourbusiness.com) comes with the Care Plan</li>' in pkg
 
 # Dec 3, 2026 FAQ expansion: visible details and FAQPage JSON-LD stay in lockstep.
 wp_faqs=re.findall(r'<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>',pkg,re.S)
