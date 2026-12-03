@@ -103,6 +103,17 @@ ex=re.search(r'<article class="wp-mini wp-mini--extra".*?</article>',pkg,re.S).g
 for t in ['Requested changes: $50/hour, with or without the Care Plan. This means new content, new pages, design changes, new services or prices, and new photos.','Website audits: $50/hour']:assert t in ex,t
 assert 'omain renewal' not in ex and 'billed to your account' not in pkg and 'pay it directly' not in pkg,'domain renewal lives on the Care Plan card only'
 assert '<li>I handle your yearly domain renewal</li>' in pkg and pkg.count('included in the $800 for the first year')==0 and '<li>Your domain stays yours, registered in your name</li>' in pkg and '<li>Hosting and your domain included</li>' in pkg and 'hosted free for the first year' not in pkg
+
+# Dec 3, 2026 FAQ expansion: visible details and FAQPage JSON-LD stay in lockstep.
+wp_faqs=re.findall(r'<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>',pkg,re.S)
+wp_faqs=[(' '.join(unescape(re.sub(r'<[^>]+>','',q)).split()),' '.join(unescape(re.sub(r'<[^>]+>','',a)).split())) for q,a in wp_faqs]
+assert [q for q,_ in wp_faqs][:4]==['What happens to the deposit?','Who owns the site?','Do I have to share my passwords?','Where is my site hosted?'],'existing four FAQs stay first and exact'
+assert ('Do you set up email with my domain?','Yes. An email address at your own domain (like you@yourbusiness.com) is included with the Care Plan.') in wp_faqs
+assert 'first year' not in pkg.lower()
+wp_ld=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',pkg,re.S).group(1))
+wp_faq_node=next(n for n in wp_ld['@graph'] if n.get('@type')=='FAQPage')
+ld_pairs=[(q['name'],q['acceptedAnswer']['text']) for q in wp_faq_node['mainEntity']]
+assert ld_pairs==wp_faqs,('FAQPage JSON-LD must match visible FAQ text',ld_pairs,wp_faqs)
 for page in ['website-package.html','rates.html','index.html']:assert not __import__('re').search(r'optional[^<]{0,12}(?:\$25|plan)|Optional ·',(ROOT/page).read_text(),__import__('re').I),('Care Plan is standard, not optional',page)
 # Oct 21, 2026 terms: no $120/year option, no promised hosting/Cloudflare/GitHub accounts or logins on the page
 for gone in ['$120','/year','GitHub','Cloudflare account','transferred to you']:assert gone not in re.sub(r'<script.*?</script>|<!--.*?-->','',pkg,flags=re.S),gone

@@ -417,6 +417,13 @@ for file in (ROOT/'templates').glob('*.html'):
   if name in local_service:
    stype,areas=local_service[name]
    graph.append({'@type':'Service','@id':url(name)+'#service','name':stype,'serviceType':stype,'url':url(name),'provider':{'@id':BASE+'/#business'},'areaServed':[{'@type':'City','name':a} for a in areas]})
+  if name=='website-package.html':
+   ents=[]
+   for _m in re.finditer(r'<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>',s,re.S):
+    _q=' '.join(unescape(re.sub(r'<[^>]+>','',_m.group(1))).split());_a=' '.join(unescape(re.sub(r'<[^>]+>','',_m.group(2))).split())
+    ents.append({'@type':'Question','name':_q,'acceptedAnswer':{'@type':'Answer','text':_a}})
+   assert ents, 'website-package FAQ details missing'
+   graph.append({'@type':'FAQPage','@id':url(name)+'#good-to-know','mainEntity':ents})
   if name in local_faqs:
    graph.append({'@type':'FAQPage','@id':url(name)+'#faq','mainEntity':[{'@type':'Question','name':unescape(re.sub(r'<[^>]+>','',f['q'])),'acceptedAnswer':{'@type':'Answer','text':unescape(re.sub(r'<[^>]+>','',f['a']))}} for f in local_faqs[name]]})
   s=re.sub(r'<script type="application/ld\+json">.*?</script>','<script type="application/ld+json">'+json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)+'</script>',s)
