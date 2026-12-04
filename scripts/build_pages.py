@@ -77,7 +77,7 @@ local_service={'tech-help-muscatine.html':('Computer repair and tech help',['Mus
  'tech-help-quad-cities.html':('In-home computer and tech help',QC)}
 def business():
  """The audit's checked LocalBusiness block (B5). Service-area business: no street address, no ratings."""
- b={'@type':['ProfessionalService','LocalBusiness'],'@id':BASE+'/#business','name':'The Tech Tamer','legalName':'The Tech Tamer LLC','url':BASE+'/','telephone':'+1-563-261-0200','email':'joshthetechtamer@gmail.com','image':BASE+'/assets/optimized/share-home.jpg','logo':BASE+'/assets/logo.png',
+ b={'@type':['ProfessionalService','LocalBusiness'],'@id':BASE+'/#business','name':'The Tech Tamer','legalName':'The Tech Tamer LLC','url':BASE+'/','telephone':'+1-563-261-0200','email':'josh@joshthetechtamer.com','image':BASE+'/assets/optimized/share-home.jpg','logo':BASE+'/assets/logo.png',
   'description':'House-call computer repair and tech help in Muscatine, Iowa and nearby towns: computers, printers, Wi-Fi, phones, TVs, scam and hacked-account help, and small-business websites.',
   'priceRange':'$50/hour','founder':{'@type':'Person','name':'Josh Sargent'},
   'address':{'@type':'PostalAddress','addressLocality':'Muscatine','addressRegion':'IA','postalCode':'52761','addressCountry':'US'},
