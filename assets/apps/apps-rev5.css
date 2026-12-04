@@ -1,0 +1,181 @@
+/* TT Signing rev 4 (Josh t1633u): hero tile, orb slider, document journey, forms section. Rev 5: these rules now ship inside apps-rev5.css for all three app pages. */
+/* ---- hero: narrower copy, big animated tile on the right ---- */
+.tsg-hero .app-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:56px}
+.tsg-hero .app-hero-copy{max-width:600px}
+.tsg-hero .lead{max-width:31em}
+.ah-brand--text{margin:4px 0 18px}
+.tsg-hero-tile{display:flex;justify-content:center;align-items:center;padding:12px 18px 18px 0}
+.tsg-hero-tile .ttsl{--S:clamp(300px,30vw,420px);box-shadow:0 0 0 3px rgba(255,255,255,.6),14px 14px 0 rgba(6,12,32,.5)}
+@media(max-width:900px){
+ .tsg-hero .app-hero-grid{grid-template-columns:minmax(0,1fr);gap:34px}
+ .tsg-hero-tile{padding:0 10px 10px 0}
+ .tsg-hero-tile .ttsl{--S:min(70vw,300px);box-shadow:0 0 0 3px rgba(255,255,255,.6),10px 10px 0 rgba(6,12,32,.5)}
+}
+/* ---- before / after with a draggable gold orb (no range bar) ---- */
+.ah-orb,.ah-orbline,.ah-ba__hint{display:none}
+.mo [data-ba-orb] .ah-orbline{display:block;position:absolute;top:0;bottom:0;left:0;width:4px;margin-left:-2px;will-change:transform;background:var(--ah-gold);pointer-events:none;z-index:2}
+.mo [data-ba-orb] .ah-orb{display:grid;place-items:center;position:absolute;top:50%;left:0;will-change:transform;width:60px;height:60px;margin:-30px 0 0 -30px;z-index:3;touch-action:none;cursor:grab;border-radius:50%;-webkit-tap-highlight-color:transparent;outline:none}
+.ah-orb__knob{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ah-gold);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .16s var(--ah-ease),box-shadow .16s var(--ah-ease)}
+.ah-orb:focus-visible .ah-orb__knob{outline:3px solid #fff;outline-offset:3px;box-shadow:3px 3px 0 var(--ink),0 0 0 7px var(--navy)}
+.is-drag .ah-orb{cursor:grabbing}
+.is-drag .ah-orb__knob,.ah-orb:active .ah-orb__knob{transform:scale(1.1);box-shadow:1px 1px 0 var(--ink)}
+@media(hover:hover){.ah-orb:hover .ah-orb__knob{transform:scale(1.05)}}
+.mo [data-ba-orb] .ah-ba__hint{display:block;margin:14px 0 0;font-size:15px;font-weight:700;color:var(--muted)}
+.is-drag{user-select:none;-webkit-user-select:none}
+/* ---- forms section ---- */
+.tsg-forms__intro{max-width:760px}
+.tsg-forms__intro h2{margin:0 0 14px}
+.tsg-swap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:30px}
+.tsg-swap>div{padding:24px 26px;border-radius:20px}
+.tsg-swap h3{margin:0 0 14px;font-size:1.2rem}
+.tsg-swap ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.tsg-swap li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;font-size:17px;line-height:1.5}
+.tsg-i{margin-top:2px}
+.tsg-swap__old{background:#eceff5;color:#4d5a78}
+.tsg-swap__new{background:#fff;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);color:var(--ink)}
+.tsg-cabinet{display:grid;grid-template-columns:130px minmax(0,1fr);gap:28px;align-items:center;margin-top:34px;padding:26px 28px;background:#fff6e0;border-radius:20px}
+.tsg-cabinet h3{margin:0 0 8px;font-size:1.3rem}
+.tsg-cabinet p{margin:0;font-size:17px;line-height:1.6;color:#3d4866;max-width:40em}
+.tsg-forms__cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:18px}
+.tsg-forms__note{font-size:15px;color:var(--muted)}
+/* ---- facts with the W-9 shot ---- */
+.tsg-facts{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:start}
+.tsg-facts__list{grid-template-columns:minmax(0,1fr)}
+.tsg-facts .section-head{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.tsg-facts .section-head>p{max-width:30em}
+.tsg-facts__shot{position:sticky;top:110px}
+/* ---- the document journey ---- */
+.jr-stage{position:relative;margin-top:8px;padding:30px 26px 26px;background:#fff6e0;border:2px solid var(--ink);border-radius:20px}
+.jr-stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.jr-stop{display:flex;flex-direction:column;gap:14px;min-width:0}
+.jr-art{display:block;width:100%;height:auto;overflow:visible}
+.jr-lbl{font:700 12.5px/1 Arial,Helvetica,sans-serif;fill:var(--ink)}
+.jr-cap h3{margin:0 0 4px;font-size:1.05rem;line-height:1.25}
+.jr-cap p{margin:0;font-size:15px;line-height:1.5;color:#46526f}
+.jr-doc{display:none;position:absolute;left:0;top:0;width:var(--dw,60px);z-index:4;pointer-events:none;will-change:transform}
+.jr-doc__in,.jr-doc svg{display:block;width:100%;height:auto;overflow:visible}
+.jr-live .jr-doc{display:block}
+.jr-live .jr-sdoc{visibility:hidden}
+.jr-live .jr-cap{opacity:.45;transition:opacity .3s var(--ah-ease)}
+.jr-live .jr-cap.is-on{opacity:1}
+.jr-replay{display:none}
+.jr-live~.ah-flow__foot .jr-replay{display:inline-flex}
+@media(max-width:760px){
+ .jr-stage{padding:22px 16px}
+ .jr-stops{grid-template-columns:minmax(0,1fr);gap:22px}
+ .jr-stop{flex-direction:row;align-items:center;gap:14px}
+ .jr-art{width:150px;flex:none}
+ .jr-doc{--dw:42px}
+ .tsg-swap{grid-template-columns:minmax(0,1fr);gap:18px}
+ .tsg-swap>div{padding:20px 18px}
+ .tsg-cabinet{grid-template-columns:minmax(0,1fr);padding:22px 18px;gap:16px}
+ .tsg-cab{width:96px;height:auto}
+ .tsg-facts{grid-template-columns:minmax(0,1fr);gap:28px}
+ .tsg-facts__shot{position:static}
+}
+@media(max-width:900px) and (min-width:761px){.tsg-facts{grid-template-columns:minmax(0,1fr)}.tsg-facts__shot{position:static}}
+@media(prefers-reduced-motion:reduce){.ah-orb__knob,.jr-cap{transition:none}}
+/* ==== Rev 5 (Josh t1644u, t1645u, t1646u): shared by /tt-callers, /tt-signing and /vel ==== */
+/* ---- hero: the app tile sits beside the copy at every width ---- */
+.apph{--T:clamp(300px,30vw,420px)}
+.apph .app-hero-grid{grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,4.4vw,64px);align-items:center}
+.apph .app-hero-copy{max-width:600px;min-width:0}
+.apph .lead{max-width:31em}
+.apph .ah-brand--text{margin:4px 0 18px}
+.apph-tile{display:flex;justify-content:center;align-items:center;padding:0 14px 14px 0;min-width:0}
+.apph-tile__in{display:block;width:var(--T);height:var(--T);will-change:transform}
+.apph-tile .ttsl{--S:var(--T);box-shadow:0 0 0 3px rgba(255,255,255,.6),14px 14px 0 rgba(6,12,32,.5)}
+.apph-img{display:block;width:100%;height:100%;object-fit:cover;border-radius:16%;box-shadow:0 0 0 3px rgba(255,255,255,.55),14px 14px 0 rgba(6,12,32,.5)}
+.apph-img--art{border-radius:0;box-shadow:none;object-fit:contain;filter:drop-shadow(10px 12px 0 rgba(6,12,32,.45))}
+.mo .apph-tile__in{opacity:0}
+@media(max-width:900px){
+ .apph{--T:clamp(170px,29vw,260px)}
+ .apph .app-hero-grid{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"crumb crumb" "brand tile" "h1 tile" "lead tile" "act act";column-gap:28px;row-gap:0;align-items:start}
+ .apph .app-hero-copy{display:contents}
+ .apph .breadcrumb{grid-area:crumb}
+ .apph .ah-brand{grid-area:brand;align-self:end}
+ .apph h1{grid-area:h1;align-self:start}
+ .apph .lead{grid-area:lead;align-self:start}
+ .apph .app-hero-actions{grid-area:act}
+ .apph-tile{grid-area:tile;align-self:center}
+ .apph-tile .ttsl,.apph-img{box-shadow:0 0 0 3px rgba(255,255,255,.55),9px 9px 0 rgba(6,12,32,.5)}
+ .apph-img--art{box-shadow:none;filter:drop-shadow(7px 8px 0 rgba(6,12,32,.45))}
+}
+@media(max-width:600px){
+ .apph{--T:clamp(84px,29vw,140px)}
+ .apph .app-hero-grid{grid-template-areas:"crumb crumb" "brand tile" "h1 tile" "lead lead" "act act";column-gap:14px}
+ .apph .ah-brand{margin:0 0 8px}
+ .page-hero.apph.ds-hero h1,.page-hero.apph h1{margin-bottom:0;font-size:clamp(21px,6.6vw,32px);line-height:1.12;overflow-wrap:break-word}
+ .apph .lead{margin-top:16px}
+ .apph-tile{padding:0 7px 7px 0}
+ .apph-tile .ttsl,.apph-img{box-shadow:0 0 0 2px rgba(255,255,255,.55),6px 6px 0 rgba(6,12,32,.5)}
+ .apph-img--art{box-shadow:none;filter:drop-shadow(5px 6px 0 rgba(6,12,32,.45))}
+}
+
+/* ---- the big story: stacked by default (no JS, reduced motion, short screens) ---- */
+.st-run{margin-top:10px}
+.st-rail{display:none}
+.st-scenes{list-style:none;margin:0;padding:0;display:grid;gap:26px}
+.st-scene{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(16px,2.4vw,30px);background:#fff6e0;border:2px solid var(--ink);border-radius:22px}
+.st-artbox{min-width:0}
+.st-art,.st-hero{display:block;width:100%;height:auto;overflow:visible}
+.st-lbl{font:700 9.5px/1 Arial,Helvetica,sans-serif;fill:var(--ink)}
+.st-num{display:block;margin-bottom:8px;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--teal,#13958f)}
+.st-cap h3{margin:0 0 8px;font-size:clamp(1.3rem,2.2vw,1.75rem);line-height:1.2}
+.st-cap p{margin:0;font-size:clamp(16px,1.35vw,19px);line-height:1.55;color:#3d4866;max-width:26em}
+.st-heroband,.st-replay{display:none}
+@media(max-width:760px){
+ .st-scene{grid-template-columns:minmax(0,1fr);gap:14px;padding:14px 12px 18px;border-radius:18px}
+ .st-cap{padding:0 6px}
+}
+
+/* ---- pinned mode (JS adds .st-pin when motion is allowed and the screen is tall enough) ---- */
+.st-pin{height:calc(100svh + var(--n) * 62svh);position:relative}
+.st-pin .st-frame{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.2vh,24px);padding:84px 0 18px;box-sizing:border-box}
+.st-pin .st-rail{display:flex;list-style:none;margin:0 auto;padding:0;gap:0;width:min(100%,760px);justify-content:space-between;position:relative}
+.st-pin .st-rail::before{content:"";position:absolute;left:22px;right:22px;top:21px;height:4px;border-radius:2px;background:#d5dbe8}
+.st-pin .st-rail::after{content:"";position:absolute;left:22px;top:21px;height:4px;border-radius:2px;background:var(--ah-gold,#f6b93b);width:calc((100% - 44px) * var(--rp,0))}
+.st-rail li{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;width:44px}
+.st-rail__dot{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #b7c0d4;font:700 16px/1 Arial,Helvetica,sans-serif;color:#6a7591;transition:background .25s,border-color .25s,color .25s,transform .25s}
+.st-rail__lbl{font-size:14px;font-weight:700;color:#6a7591;white-space:nowrap}
+.st-rail li.is-on .st-rail__dot{background:var(--ah-gold,#f6b93b);border-color:var(--ink);color:var(--ink)}
+.st-rail li.is-now .st-rail__dot{transform:scale(1.12);box-shadow:3px 3px 0 var(--ink)}
+.st-rail li.is-on .st-rail__lbl{color:var(--ink)}
+.st-pin .st-stage{position:relative;flex:0 1 auto;min-height:0;padding:clamp(16px,2.4vw,30px);background:#fff6e0;border:2px solid var(--ink);border-radius:24px;box-shadow:7px 7px 0 var(--ink)}
+.st-pin .st-scenes{display:block;position:relative}
+.st-pin .st-scene{position:absolute;inset:0;background:none;border:0;padding:0;border-radius:0;visibility:hidden}
+.st-pin .st-scene:first-child{position:relative}
+.st-pin .st-heroband{display:grid;position:absolute;inset:clamp(16px,2.4vw,30px);grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;pointer-events:none;z-index:2}
+.st-pin .st-sh{visibility:hidden}
+.st-pin .st-artbox{width:100%;max-width:calc((100svh - 330px) * 1.4545);margin:0 auto}
+.st-pin~.st-foot .st-replay,.st-run.st-pin+.st-foot .st-replay{display:inline-flex}
+.st-hero .st-hb{transform-box:fill-box;transform-origin:50% 100%}
+@media(max-width:760px){
+ .st-pin{height:calc(100svh + var(--n) * 58svh)}
+ .st-pin .st-frame{padding:76px 0 12px;gap:12px}
+ .st-rail__lbl{display:none}
+ .st-rail li{width:36px}
+ .st-rail__dot{width:36px;height:36px;font-size:15px}
+ .st-pin .st-rail::before,.st-pin .st-rail::after{left:18px;top:16px}
+ .st-pin .st-rail::before{right:18px}
+ .st-pin .st-rail::after{width:calc((100% - 36px) * var(--rp,0))}
+ .st-pin .st-stage{padding:10px 10px 16px;border-radius:18px;box-shadow:5px 5px 0 var(--ink)}
+ .st-pin .st-heroband{inset:10px 10px 16px;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+ .st-pin .st-scene{align-items:start}
+ .st-pin .st-cap{min-height:9.2em}
+ .st-pin .st-artbox{max-width:calc((100svh - 370px) * 1.4545)}
+ .st-cap h3{font-size:1.25rem}
+ .st-cap p{font-size:16px}
+}
+@media(max-width:760px) and (max-height:760px){.st-pin .st-cap p{font-size:15px}.st-pin .st-cap{min-height:8.4em}}
+/* ---- Vel tile in the facts split ---- */
+.vel-facts .ah-callcard{max-width:480px;margin:0 auto}
+@media(prefers-reduced-motion:reduce){.st-rail__dot{transition:none}}
+.apps-stack{display:grid;gap:22px;min-width:0}
+@media(max-width:300px){.ttb{flex-wrap:wrap;white-space:normal}.ttb__text,.ttb__cta{white-space:normal;min-width:0}}
+@media(max-width:330px){.apph{--T:76px}.apph .app-hero-grid{column-gap:10px}.page-hero.apph.ds-hero h1,.page-hero.apph h1{font-size:19.5px}}
+/* labels inside the drawings: at least 14 px on screen at every phone width (font size is in drawing units) */
+@media(max-width:600px){.st-lbl{font-size:11.5px}}@media(max-width:480px){.st-lbl{font-size:14.2px}}@media(max-width:400px){.st-lbl{font-size:16px}}@media(max-width:360px){.st-lbl{font-size:18px}}@media(max-width:330px){.st-lbl{font-size:21.5px}}
+@media(min-width:761px) and (max-width:1100px){.st-lbl{font-size:11px}}
+/* portrait tablets: art on top, caption below, so the drawings fill the width */
+@media(min-width:761px) and (max-aspect-ratio:5/6){.st-pin .st-scene,.st-pin .st-heroband{grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}.st-pin .st-artbox{max-width:calc((100svh - 430px) * 1.4545)}.st-pin .st-cap{min-height:7.4em}.st-pin .st-cap p{max-width:36em}}

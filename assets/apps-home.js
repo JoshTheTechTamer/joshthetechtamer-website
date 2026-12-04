@@ -45,7 +45,7 @@
 
     /* 3. Before / after reveal: sweeps once when it is mostly on screen, then the slider is the visitor's. */
     var ba = $('[data-ba]');
-    if (ba) {
+    if (ba && $('input[type=range]', ba)) { /* pages with the orb slider ([data-ba-orb]) handle it in their own script */
       var stage = $('.ah-ba__stage', ba), range = $('input[type=range]', ba), st = { p: 0 }, sweep;
       var setP = function (p) { stage.style.setProperty('--p', p + '%'); range.value = Math.round(p); };
       setP(0);
