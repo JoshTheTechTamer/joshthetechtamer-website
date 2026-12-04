@@ -4,15 +4,19 @@ from urllib.parse import urlparse,unquote
 import json,re,sys
 from html import unescape,escape
 ROOT=Path(__file__).resolve().parents[1]
+# Vel pages (Dec 3, 2026) live in vel/privacy.html and vel/terms.html. HTMLS() is every built page; rel() is its path under ROOT.
+APP_DIRS=('vel',)
+HTMLS=lambda:sorted(ROOT.glob('*.html'))+[p for d in APP_DIRS for p in sorted((ROOT/d).glob('*.html'))]
+rel=lambda f:Path(f).relative_to(ROOT).as_posix()
 # Hyphenated words are wrapped in nowrap spans at build time (Josh's rule: they never break across lines).
 # Text checks below read the built pages with those spans removed, so they compare words, not wrappers.
 NOWRAP=re.compile(r'<span style="white-space:nowrap">([^<]*)</span>')
 _read_text=Path.read_text
 def _read_unwrapped(self,*a,**k):
  t=_read_text(self,*a,**k)
- return NOWRAP.sub(r'\1',t) if self.suffix=='.html' and self.parent==ROOT else t
+ return NOWRAP.sub(r'\1',t) if self.suffix=='.html' and (self.parent==ROOT or self.parent.parent==ROOT and self.parent.name in APP_DIRS) else t
 Path.read_text=_read_unwrapped
-for f in sorted(ROOT.glob('*.html')):
+for f in HTMLS():
  body=_read_text(f).split('</head>',1)[1]
  body=re.sub(r'<(script|style|svg|title|option|textarea)\b.*?</\1>','',body,flags=re.S)
  body=NOWRAP.sub(' ',body)
@@ -25,7 +29,7 @@ class Page(HTMLParser):
   self.tags.append((t,dict(a)))
   if t not in ['meta','link','img','br','hr','input','source','wbr','area','base','col','embed','param','track']:self.stack.append(t)
  def handle_endtag(self,t):assert self.stack.pop()==t,t
-for f in ROOT.glob('*.html'):
+for f in HTMLS():
  s=f.read_text();p=Page(s);ids=[a['id'] for t,a in p.tags if 'id' in a];assert len(ids)==len(set(ids));assert sum(t=='h1' for t,a in p.tags)==1
  for t,a in p.tags:
   key='src' if t in ['img','script'] else 'href' if t in ['a','link'] else None
@@ -68,7 +72,7 @@ for page in ['rates.html','business.html']:assert 'href="/website-package"' in (
 rates=(ROOT/'rates.html').read_text();assert 'one-hour minimum' in rates and 'No subscription required.' not in rates
 # Every page shares the homepage header (only aria-current and For Business's contact ?service= may differ).
 hdr=lambda n:re.sub(r' aria-current="page"|\?service=[^"]*','',re.search(r'<header.*?</header>',(ROOT/n).read_text(),re.S).group())
-for f in ROOT.glob('*.html'):assert hdr(f.name)==hdr('index.html'),('header differs',f.name)
+for f in HTMLS():assert hdr(rel(f))==hdr('index.html'),('header differs',rel(f))
 # Main menu order (desktop nav and mobile slide-out share this markup); current page marked on Website Package.
 nav=re.search(r'<nav class="navlinks".*?</nav>',(ROOT/'index.html').read_text(),re.S).group()
 assert re.findall(r'>([^<>]+)</a>',nav)==['Scam Help','Tech Help','For Business','Get a Website','Rates & FAQ','About Josh','Request a visit ↗'],nav
@@ -140,7 +144,7 @@ assert eager_bytes<300_000,('website-package eager weight',eager_bytes)
 assert 'jtt-home-mobile-tall' not in re.sub(r'data-tall-\d+="[^"]+"','',pkg) and max(size('assets/website-package/jtt-home-mobile-tall-v2-%d.webp'%n) for n in (300,450))<160_000
 # ---- Local SEO (Oct 2026 audit): final URLs, sitemap, robots, structured data, no address, no ratings ----
 BASE='https://joshthetechtamer.com'
-pages=sorted(f.name for f in ROOT.glob('*.html') if f.name!='404.html')
+pages=sorted(rel(f) for f in HTMLS() if f.name!='404.html')
 final=lambda n:BASE+'/'+('' if n=='index.html' else n[:-5])
 for n in pages:
  s=(ROOT/n).read_text();head=s[:s.index('</head>')]
@@ -243,8 +247,8 @@ for n in locked:
   if k=='images':a,b=[list(x) for x in a],[list(x) for x in b]
   assert a==b,('content changed by the redesign',n,k)
 dcss=(ROOT/'assets/design.css').read_text();djs=(ROOT/'assets/design.js').read_text()
-GOLD={'index.html':'you','services.html':'Working','business.html':'work','digital-kits.html':'confidence','rates.html':'pricing','about.html':'local','contact.html':'tame','tech-help-muscatine.html':'Muscatine','service-area.html':'Muscatine','scam-help.html':None,'tech-help-quad-cities.html':'In-Home','privacy.html':'Privacy','404.html':'wandered'}
-for f in ROOT.glob('*.html'):
+GOLD={'index.html':'you','services.html':'Working','business.html':'work','digital-kits.html':'confidence','rates.html':'pricing','about.html':'local','contact.html':'tame','tech-help-muscatine.html':'Muscatine','service-area.html':'Muscatine','scam-help.html':None,'tech-help-quad-cities.html':'In-Home','privacy.html':'Privacy','404.html':'wandered','vel.html':'phone','vel/privacy.html':'privacy','vel/terms.html':'terms'}
+for f in HTMLS():
  t=f.read_text();head=t[:t.index('</head>')]
  if f.name=='website-package.html':assert 'design.css' not in t and 'ds-hero' not in t,'showcase keeps its own layer';continue
  assert re.search(r'<link rel="stylesheet" href="/assets/design\.css\?v=[^"]+">',head) and re.search(r'<script src="/assets/design\.js\?v=[^"]+" defer></script>',head),('design layer',f.name)
@@ -256,8 +260,8 @@ for f in ROOT.glob('*.html'):
  assert t.count('ds-hero')==1 and t.count('class="ds-deco"')==1,f.name
  # exactly one gold word, inside the H1, aria-hidden swoosh, word itself unchanged
  h1=re.search(r'<h1\b[^>]*>(.*?)</h1>',t,re.S).group(1)
- if GOLD[f.name] is None:assert 'class="ds-gold"' not in t,('no gold word',f.name)
- else:assert t.count('class="ds-gold"')==1 and h1.count('<span class="ds-gold">'+GOLD[f.name]+'<svg class="ds-swoosh"')==1,('gold word',f.name)
+ if GOLD[rel(f)] is None:assert 'class="ds-gold"' not in t,('no gold word',rel(f))
+ else:assert t.count('class="ds-gold"')==1 and h1.count('<span class="ds-gold">'+GOLD[rel(f)]+'<svg class="ds-swoosh"')==1,('gold word',rel(f))
  assert all('aria-hidden="true"' in sv for sv in re.findall(r'<svg class="ds-swoosh"[^>]*>',t))
  # card icons stay decorative; every shape can draw in
  for ic in re.findall(r'<div class="icon[ "][^>]*><svg\b.*?</svg>',t,re.S):
@@ -276,7 +280,7 @@ assert 'review-carousel' in djs and "closest('form')" in djs,'no reveal/tilt ins
 # weight: the shared layer stays small
 assert len(dcss)<26_000 and len(djs)<9_000,(len(dcss),len(djs))
 # ---- Round 2 (Josh's feedback) ----
-pages={f.name:f.read_text() for f in ROOT.glob('*.html')}
+pages={rel(f):f.read_text() for f in HTMLS()}
 for n,t in pages.items():
  # Built-by badge -> Website Package; Digital Kits only in the footer (next to the scam + area links)
  assert re.search(r'<a class="ttb" href="/website-package">',t) and 'service=Website%20%26%20business%20tech"' not in re.search(r'<footer\b.*?</footer>',t,re.S).group(),n
@@ -342,7 +346,7 @@ if '--production' in sys.argv:
 # ---- Header lasso animation rebuild (Oct 11, 2026): still logo first, layered rig after load ----
 ha_js=(ROOT/'assets/header-animation.js').read_text();ha_css=(ROOT/'assets/site.css').read_text()
 STAGE=(ROOT/'source-art/header/stage.html').read_text().strip()
-for f in sorted(ROOT.glob('*.html')):
+for f in HTMLS():
  t=f.read_text();hd=re.search(r'<header\b.*?</header>',t,re.S).group()
  assert '<canvas' not in t,('old canvas header',f.name)
  assert hd.count('<a href="/" class="brand brand-lockup header-animation" aria-label="The Tech Tamer home — House calls. Office visits. Tech tamed.">'+STAGE+'</a>')==1,('header stage',f.name)
@@ -395,7 +399,7 @@ assert "function ttGads(label){if(typeof window.gtag==='function'){window.gtag('
 assert "ttGads('1RhtCOu_zsIdEM2z3JVF')" in _sitejs and "ttGads('DaNiCO6_zsIdEM2z3JVF')" in _sitejs
 assert "ttTrack('Lead',{content_name:'request-form'});\n   ttGads('Yo8FCPG_zsIdEM2z3JVF');" in _sitejs
 assert 'KxmzCK6N47UdEM2z3JVF' not in _sitejs
-for f in sorted(ROOT.glob('*.html')):
+for f in HTMLS():
  page=f.read_text();head=page[:page.index('</head>')]
  assert 'https://www.googletagmanager.com/gtag/js?id=GTM-5VKD2VH8' in head,('missing Google tag',f.name)
  assert "gtag('config', 'GTM-5VKD2VH8')" in head and "gtag('config', 'AW-18567600589')" in head,('missing gtag config',f.name)

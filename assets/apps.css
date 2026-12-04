@@ -1,0 +1,52 @@
+/* App pages (TT Callers, TT Signing, Vel). Dec 3, 2026. Uses the site tokens from site.css. */
+.app-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center}
+.app-hero-copy .lead{max-width:34em}
+.app-hero-actions{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center;margin-top:26px}
+.app-hero-visual{min-width:0}
+.app-shot{margin:0;min-width:0}
+.app-frame{display:flex;align-items:center;gap:6px;background:#e9edf4;padding:10px 14px;border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0}
+.app-frame span{width:10px;height:10px;border-radius:50%;background:#c3cad8}
+.app-frame span:first-child{background:#ff6b5e}
+.app-frame span:nth-child(2){background:#ffc23d}
+.app-frame em{margin-left:10px;font-style:normal;font-size:12px;color:var(--muted)}
+.app-shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:0 0 14px 14px;background:#fff;box-shadow:0 18px 40px rgba(35,51,92,.18)}
+.app-shot figcaption{margin-top:12px;font-size:14px;color:var(--muted)}
+.app-hero .app-shot figcaption{color:#c9d3ea}
+.app-shot--banner img{border-radius:18px;border:1px solid rgba(255,255,255,.18)}
+.app-shot--tall{max-width:440px;margin-inline:auto}
+.app-hero .app-shot--tall img{max-height:440px;object-fit:cover;object-position:top}
+.app-shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.app-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:44px;align-items:center}
+.app-split .app-shot--tall{width:100%}
+.app-cards .app-card{height:100%}
+.app-cta .help-cta-copy{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between}
+.app-cta .help-cta-copy>div:first-child{max-width:36em}
+/* Example call card (Vel): clearly labeled, made-up caller */
+.app-mock{background:#fff;border:2px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;max-width:460px;width:100%;justify-self:center}
+.app-mock__bar{display:flex;justify-content:space-between;gap:12px;background:var(--navy);color:#fff;padding:12px 18px;font-size:14px}
+.app-mock__bar span{color:#f6c453}
+.app-mock__body{padding:20px 22px}
+.app-mock__row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.app-chip{background:#f6b93b;color:#202d4b;font-weight:700;font-size:13px;padding:3px 12px;border-radius:999px}
+.app-mock p{margin:12px 0}
+.app-mock dl{margin:0;display:grid;gap:8px}
+.app-mock dl div{display:flex;gap:12px;border-top:1px solid var(--line);padding-top:8px}
+.app-mock dt{min-width:84px;color:var(--muted);font-size:14px}
+.app-mock dd{margin:0;font-weight:600}
+/* Privacy scope table */
+.scope-wrap{margin:18px 0 26px}
+.scope-table{width:100%;border-collapse:collapse;font-size:15px}
+.scope-table th,.scope-table td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top}
+.scope-table th{background:#edf1f8;color:var(--ink)}
+.scope-table code{font-size:13px;word-break:break-all;background:#f3f5f9;padding:2px 6px;border-radius:6px}
+@media(max-width:900px){.app-hero-grid,.app-split{grid-template-columns:minmax(0,1fr);gap:30px}.app-shots{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+ .scope-table thead{position:absolute;left:-9999px}
+ .scope-table,.scope-table tbody,.scope-table tr,.scope-table td{display:block;width:100%}
+ .scope-table tr{border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden;background:#fff}
+ .scope-table td{border:0;border-top:1px solid var(--line)}
+ .scope-table td:first-child{border-top:0;background:#edf1f8}
+ .scope-table td:before{content:attr(data-label);display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:4px}
+}
+.footer-bottom span a{display:inline;margin:0 0 0 12px;font-size:inherit;text-decoration:underline;text-underline-offset:3px}.footer-bottom span a:first-of-type{margin-left:8px}
+.app-split .section-head{display:block}.app-split .section-head p{margin-top:14px;max-width:none}

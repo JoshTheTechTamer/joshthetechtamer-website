@@ -19,13 +19,17 @@ meta={
 'service-area.html':('Service Area: Tech Help Near Muscatine, IA | The Tech Tamer','House-call tech help about 30 miles around Muscatine: Fruitland, Wilton, West Liberty, Durant, Columbus Junction, Letts, Nichols & the Quad Cities.','areas'),
 'scam-help.html':('Scam & Hacked Account Help in Muscatine | The Tech Tamer','Pop-up scams, hacked email and Facebook, locked-out accounts and 2-step verification. Calm in-home help in Muscatine, IA. Call or text 563-261-0200.','scam'),
 'tech-help-quad-cities.html':('In-Home Tech Help in Davenport & the Quad Cities | Tech Tamer','In-home computer, printer, Wi-Fi and scam help in Davenport, Bettendorf, Moline, Rock Island, East Moline & nearby. $50/hr. Text 563-261-0200.','qc'),
-'privacy.html':('Privacy Policy | The Tech Tamer','How The Tech Tamer LLC handles information you share through our website forms and Facebook or Instagram lead ads.','privacy')}
+'privacy.html':('Privacy Policy | The Tech Tamer','How The Tech Tamer LLC handles information you share through our website forms and Facebook or Instagram lead ads.','privacy'),
+# Vel pages (Dec 3, 2026): home plus privacy and terms (templates/vel.html and templates/vel__privacy.html, built to vel/privacy.html).
+'vel.html':('Vel: AI Receptionist for Missed Calls | The Tech Tamer','Vel answers the calls you miss, takes a message, can text after you agree, books to your calendar, and keeps a call dashboard. Ask about a custom build.','vel'),
+'vel/privacy.html':('Vel Privacy Policy | The Tech Tamer','What Vel, the AI receptionist, keeps about a call and about texts, how long it keeps it, who helps run it, and how to ask for deletion.','vel-privacy'),
+'vel/terms.html':('Vel Terms of Use | The Tech Tamer','Plain terms for Vel, the AI receptionist run by The Tech Tamer LLC in Muscatine, Iowa, including SMS terms.','vel-terms')}
 # Pages without their own share image or a one-word breadcrumb name.
-share_key={'website':'business','muscatine':'about','areas':'home','scam':'about','qc':'about','privacy':'about'}  # new pages: Josh-only share photo
-crumb={'website':'Website Package','muscatine':'Tech Help in Muscatine','areas':'Areas I Serve','scam':'Scam & Hacked Account Help','qc':'Quad Cities','kits':'Digital Kits','services':'Tech Help','privacy':'Privacy'}
+share_key={'website':'business','muscatine':'about','areas':'home','scam':'about','qc':'about','privacy':'about','vel':'business','vel-privacy':'business','vel-terms':'business'}  # new pages: Josh-only share photo
+crumb={'website':'Website Package','muscatine':'Tech Help in Muscatine','areas':'Areas I Serve','scam':'Scam & Hacked Account Help','qc':'Quad Cities','kits':'Digital Kits','services':'Tech Help','privacy':'Privacy','vel':'Vel','vel-privacy':'Privacy','vel-terms':'Terms'}
 # Final, extensionless public URL for each page (Cloudflare Pages serves /about from about.html and 308s about.html -> /about).
 def url(name):return BASE+'/'+('' if name=='index.html' else name[:-5])
-parent={'tech-help-quad-cities.html':'service-area.html'}
+parent={'tech-help-quad-cities.html':'service-area.html','vel/privacy.html':'vel.html','vel/terms.html':'vel.html'}
 # Example sites appear only once the client has OK'd it (flags in data/site-config.json, off by default).
 examples={'mvp563':('show_mvp563_example','<article class="wp-example" data-rv><div class="wp-example-shot"><div class="wp-browser" aria-hidden="true"><span></span><span></span><span></span><em>mvp563.com</em></div><img src="/assets/website-package/mvp563-home-desktop-800.webp?v=20261012" srcset="/assets/website-package/mvp563-home-desktop-800.webp?v=20261012 800w, /assets/website-package/mvp563-home-desktop-1440.webp?v=20261012 1440w" sizes="(max-width: 620px) 90vw, 500px" alt="The MVP Logistics homepage" width="800" height="500" loading="lazy" decoding="async"></div><div class="wp-example-body"><h3>MVP Logistics</h3><p>A local moving, packing and hauling company in Eastern Iowa. Built and hosted the same way as my own site.</p><a class="btn wp-btn-blue" href="https://mvp563.com/" target="_blank" rel="noopener noreferrer">Visit mvp563.com<span aria-hidden="true">↗</span></a></div></article>'),'hawknestmama':('show_hawknestmama_example','<article class="wp-example" data-rv><div class="wp-example-shot"><div class="wp-browser" aria-hidden="true"><span></span><span></span><span></span><em>hawknestmama.com</em></div><img src="/assets/website-package/hawknestmama-home-desktop-800.webp?v=20261105" srcset="/assets/website-package/hawknestmama-home-desktop-800.webp?v=20261105 800w, /assets/website-package/hawknestmama-home-desktop-1440.webp?v=20261105 1440w" sizes="(max-width: 620px) 90vw, 500px" alt="The Hawk Nest Mama homepage" width="800" height="500" loading="lazy" decoding="async"></div><div class="wp-example-body"><h3>Hawk Nest Mama</h3><p>A local college care-package business in Iowa City. Built and hosted the same way as my own site.</p><a class="btn wp-btn-blue" href="https://hawknestmama.com/" target="_blank" rel="noopener noreferrer">Visit hawknestmama.com<span aria-hidden="true">↗</span></a></div></article>')}
 examples['truearttattoo']=('show_truearttattoo_example','<article class="wp-example" data-rv><div class="wp-example-shot"><div class="wp-browser" aria-hidden="true"><span></span><span></span><span></span><em>truearttattoomuscatine.com</em></div><img src="/assets/website-package/truearttattoo-home-desktop-800.webp?v=20261118" alt="The True Art Tattoo Studio homepage" width="800" height="500" loading="lazy" decoding="async"></div><div class="wp-example-body"><h3>True Art Tattoo Studio</h3><p>A local tattoo and piercing studio in Muscatine, with artist portfolios and an online intake form. Built and hosted the same way as my own site.</p><a class="btn wp-btn-blue" href="https://truearttattoomuscatine.com/" target="_blank" rel="noopener noreferrer">Visit True Art Tattoo<span aria-hidden="true">↗</span></a></div></article>')
@@ -217,7 +221,7 @@ def normalize_urls(s,name):
 DESIGN_V='20261012-perf1'
 GOLD_WORD={'index.html':'you','services.html':'Working','business.html':'work','digital-kits.html':'confidence','rates.html':'pricing',
  'about.html':'local','contact.html':'tame','tech-help-muscatine.html':'Muscatine','service-area.html':'Muscatine','scam-help.html':None,
- 'tech-help-quad-cities.html':'In-Home','privacy.html':'Privacy','404.html':'wandered'}
+ 'tech-help-quad-cities.html':'In-Home','privacy.html':'Privacy','404.html':'wandered','vel.html':'phone','vel/privacy.html':'privacy','vel/terms.html':'terms'}
 # Shared gold line-icon set (data/icons.json): the Website Package "essentials" icons plus matching ones for every icon spot.
 ICONS=json.loads((ROOT/'data/icons.json').read_text())
 ICON_FOR=[(r'website for your business','globe'),(r'locked-out','key'),(r'pop-up','warning'),(r'lock it down','lock'),(r'scam|hacked|accounts?\b','shield'),(r'computer|laptop','laptop'),(r'printer','printer'),
@@ -307,7 +311,7 @@ GOOGLE_TAG="""<!-- Google tag (gtag.js) -->
 </script>
 """
 for file in (ROOT/'templates').glob('*.html'):
- s=apply_header_logo(file.read_text());name=file.name
+ s=apply_header_logo(file.read_text());name=file.name.replace('__','/')  # templates/vel__privacy.html builds to vel/privacy.html
  s=footer(s)
  # Header (Oct 11 rebuild): the still logo, HTML slogan and vector printer render at once; the
  # animated layers (assets/header/*.png) are fetched by header-animation.js only after page load.
@@ -442,7 +446,7 @@ for file in (ROOT/'templates').glob('*.html'):
  if 'fbq(' not in s:
   assert s.count('</head>')==1,('head close',name);s=s.replace('</head>',META_PIXEL+'</head>',1)
  s=keep_hyphens(s)
- (ROOT/name).write_text(s)
+ (ROOT/name).parent.mkdir(exist_ok=True);(ROOT/name).write_text(s)
 (ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\n\nSitemap: '+BASE+'/sitemap.xml\n')
 assert set(lastmod)==set(meta),('data/sitemap-lastmod.json must list every indexed page',set(meta)^set(lastmod))
 (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+url(n)+'</loc><lastmod>'+lastmod[n]+'</lastmod></url>\n' for n in meta)+'</urlset>\n')
