@@ -85,16 +85,10 @@
           t.set(H.sig,{opacity:1},i+0.62); draw(t,H.sig,i+0.62,0.24);
         },
         function(t,sc,H,i){
-          t.fromTo($('.st-card',sc),{y:14,opacity:0},{y:0,opacity:1,duration:0.22},i+0.14);
-          t.fromTo($('.st-cam',sc),{scale:1},{scale:0.9,duration:0.05,yoyo:true,repeat:1,transformOrigin:'50% 50%',immediateRender:false},i+0.42);
-          t.fromTo($('.st-flash',sc),{opacity:0},{opacity:0.95,duration:0.05,immediateRender:false},i+0.45).to($('.st-flash',sc),{opacity:0,duration:0.2},i+0.5);
-          pop(t,H.id,i+0.58,{rotation:-30});
-        },
-        function(t,sc,H,i){
           draw(t,$$('.st-tick',sc),i+0.18,0.1,0.1);
           draw(t,$('.st-check',sc),i+0.5,0.2);
           t.fromTo($('.st-ring',sc),{scale:0.6,opacity:1,transformOrigin:'50% 50%'},{scale:1.25,opacity:0,duration:0.3,immediateRender:false},i+0.6);
-          pop(t,H.idok,i+0.72);
+          pop(t,H.idok,i+0.72); /* gold check: the form passed the checks (no ID step since Dec 4 2026) */
         },
         function(t,sc,H,i){
           var c=$$('.st-copy',sc), to=[[52,38],[52,138],[263,92]];
