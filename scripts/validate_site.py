@@ -4,8 +4,8 @@ from urllib.parse import urlparse,unquote
 import json,re,sys
 from html import unescape,escape
 ROOT=Path(__file__).resolve().parents[1]
-# Vel pages (Dec 3, 2026) live in vel/privacy.html and vel/terms.html. HTMLS() is every built page; rel() is its path under ROOT.
-APP_DIRS=('vel',)
+# App pages (Dec 3, 2026) live in nested folders: <app>/privacy.html and <app>/terms.html. HTMLS() is every built page; rel() is its path under ROOT.
+APP_DIRS=('tt-callers','tt-signing','vel')
 HTMLS=lambda:sorted(ROOT.glob('*.html'))+[p for d in APP_DIRS for p in sorted((ROOT/d).glob('*.html'))]
 rel=lambda f:Path(f).relative_to(ROOT).as_posix()
 # Hyphenated words are wrapped in nowrap spans at build time (Josh's rule: they never break across lines).
@@ -247,7 +247,7 @@ for n in locked:
   if k=='images':a,b=[list(x) for x in a],[list(x) for x in b]
   assert a==b,('content changed by the redesign',n,k)
 dcss=(ROOT/'assets/design.css').read_text();djs=(ROOT/'assets/design.js').read_text()
-GOLD={'index.html':'you','services.html':'Working','business.html':'work','digital-kits.html':'confidence','rates.html':'pricing','about.html':'local','contact.html':'tame','tech-help-muscatine.html':'Muscatine','service-area.html':'Muscatine','scam-help.html':None,'tech-help-quad-cities.html':'In-Home','privacy.html':'Privacy','404.html':'wandered','vel.html':'phone','vel/privacy.html':'privacy','vel/terms.html':'terms'}
+GOLD={'index.html':'you','services.html':'Working','business.html':'work','digital-kits.html':'confidence','rates.html':'pricing','about.html':'local','contact.html':'tame','tech-help-muscatine.html':'Muscatine','service-area.html':'Muscatine','scam-help.html':None,'tech-help-quad-cities.html':'In-Home','privacy.html':'Privacy','404.html':'wandered','tt-callers.html':'next','tt-signing.html':'signature','vel.html':'phone','tt-callers/privacy.html':'privacy','tt-callers/terms.html':'terms','tt-signing/privacy.html':'privacy','tt-signing/terms.html':'terms','vel/privacy.html':'privacy','vel/terms.html':'terms'}
 for f in HTMLS():
  t=f.read_text();head=t[:t.index('</head>')]
  if f.name=='website-package.html':assert 'design.css' not in t and 'ds-hero' not in t,'showcase keeps its own layer';continue

@@ -1,0 +1,51 @@
+/* TT Signing hero lockup (square). Rev 3, Dec 3, 2026. Preview only.
+   Source: the live TT Signing app, https://tt-sign.joshthetechtamer.workers.dev/assets/index-TTpolish-33666300.css (r3.6.12 header lockup)
+   and the lockup data object in /assets/index-TTpolish-7d13f5ba.js (Mr Dafoe Signer outlines, x, rule, per letter write-on timings).
+   Rules marked "live" are copied from that CSS. Layout rules (.ttsl*) are new: the live lockup is a single row, this one is a square. */
+@font-face{font-family:"Alfa Slab One";src:url("fonts/alfa-slab-one.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Dancing Script";src:url("fonts/dancing-script.woff2") format("woff2");font-weight:600;font-style:normal;font-display:block}
+
+/* ---- new: square tile and stack ---- */
+.ttsl{--S:116px;position:relative;box-sizing:border-box;width:var(--S);height:var(--S);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:#fff;border-radius:calc(var(--S)*.17);box-shadow:0 0 0 2px rgba(255,255,255,.55);color:#162e54;line-height:1;padding:calc(var(--S)*.06)}
+.ttsl__x{display:block;width:calc(var(--S)*.075);height:calc(var(--S)*.075);overflow:visible;margin:calc(var(--S)*.012) 0 calc(var(--S)*.004)}
+.ttsl__signer{display:block;width:calc(var(--S)*.82);height:auto;overflow:visible;aspect-ratio:215.8/80.6}
+.ttsl .ttp362-tt{font-size:calc(var(--S)*.40)}
+.ttsl--a .ttsl__signer{width:calc(var(--S)*.86)}
+.ttsl--a .ttp362-tt{font-size:calc(var(--S)*.44)}
+.ttsl--a .ttsl__x{width:calc(var(--S)*.085);height:calc(var(--S)*.085)}
+.ttsl--b .ttp362-tt{font-size:calc(var(--S)*.36)}
+.ttsl--b .ttsl__signer{width:calc(var(--S)*.74)}
+.ttsl--b .ttsl__x{width:calc(var(--S)*.08);height:calc(var(--S)*.08)}
+.ttsl--b .ttp362-sub,.ttsl--c .ttp362-sub{font-size:calc(var(--S)*.092);margin-top:calc(var(--S)*.005)}
+.ttsl__top{display:flex;align-items:center;justify-content:center;gap:calc(var(--S)*.04)}
+.ttsl__badge{display:block;width:calc(var(--S)*.26);height:auto;flex:none}
+.ttsl--c .ttp362-tt{font-size:calc(var(--S)*.30)}
+.ttsl--c .ttsl__signer{width:calc(var(--S)*.72)}
+.ttsl--c .ttsl__x{width:calc(var(--S)*.06);height:calc(var(--S)*.06)}
+
+/* ---- live: TT with the cyan and magenta split (shadow offsets scale with the type, 2.5px and 1.5px at 39px) ---- */
+.ttp362-tt{font-family:"Alfa Slab One",Rockwell,"Rockwell Extra Bold","Courier New","Times New Roman",serif;font-weight:400;letter-spacing:-.06em;line-height:.9;color:#111;
+  text-shadow:-.064em 0 0 #00e8ff,.064em .038em 0 #ff2bd6;white-space:nowrap;flex:none}
+/* ---- live: script line ---- */
+.ttp362-sub{font-family:"Dancing Script","Segoe Script","Apple Chancery","Palatino Linotype",cursive;font-style:italic;font-weight:600;line-height:1.15;color:#162e54;white-space:nowrap}
+/* ---- live: draw states ---- */
+.ttp362-x,.ttp362-rule-path{stroke-dasharray:1;stroke-dashoffset:1;animation:none}
+.ttp364-mask-stroke{stroke-dasharray:1;stroke-dashoffset:1;stroke-opacity:0;animation:none}
+.ttsl.is-play .ttp362-x,.ttsl.is-play .ttp362-rule-path{animation:ttp362-draw .3s ease-out forwards}
+.ttsl.is-play .ttp364-mask-stroke{animation:ttp364-maskwrite var(--dur,1.4s) linear var(--delay,.3s) forwards}
+.ttsl.is-done .ttp362-x,.ttsl.is-done .ttp362-rule-path{animation:none;stroke-dashoffset:0}
+.ttsl.is-done .ttp364-mask-stroke{animation:none;stroke-dashoffset:0;stroke-opacity:1}
+.ttsl.is-done .ttp364-fill{mask:none}
+@keyframes ttp362-draw{to{stroke-dashoffset:0}}
+@keyframes ttp364-maskwrite{0%{stroke-dashoffset:1;stroke-opacity:1}100%{stroke-dashoffset:0;stroke-opacity:1}}
+/* ---- new: no motion, or the script never ran: the finished frame ---- */
+html:not(.mo) .ttsl .ttp362-x,html:not(.mo) .ttsl .ttp362-rule-path{animation:none;stroke-dashoffset:0}
+html:not(.mo) .ttsl .ttp364-mask-stroke{animation:none;stroke-dashoffset:0;stroke-opacity:1}
+html:not(.mo) .ttsl .ttp364-fill{mask:none}
+@media (prefers-reduced-motion:reduce){
+ .ttsl .ttp362-x,.ttsl .ttp362-rule-path{animation:none!important;stroke-dashoffset:0}
+ .ttsl .ttp364-mask-stroke{animation:none!important;stroke-dashoffset:0;stroke-opacity:1}
+ .ttsl .ttp364-fill{mask:none}
+}
+@media (max-width:700px){.ttsl{--S:100px}}

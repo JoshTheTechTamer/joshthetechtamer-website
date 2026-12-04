@@ -7,6 +7,7 @@ main>section:not(:first-child):not(.reviews-section){content-visibility:visible}
 .ah-logo{width:92px;height:92px;flex:none;display:block}
 .ah-logo--round{border-radius:50%;background:#fff;padding:3px;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
 .ah-logo--tile,.ah-logo--svg{border-radius:22px;box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+.ah-logo--art{filter:drop-shadow(0 6px 12px rgba(4,10,30,.35))} /* finished app icon art: keeps its own rounded corners and transparency */
 .ah-brand__txt{display:flex;flex-direction:column;gap:2px}
 .ah-brand__name{font-family:Montserrat,Arial,sans-serif;font-weight:900;font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.03em;color:#fff;line-height:1.05}
 .ah-brand__tag{font-size:14px;color:#c9d3ea}
