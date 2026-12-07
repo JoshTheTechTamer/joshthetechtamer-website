@@ -150,6 +150,25 @@ def p02(pw,ctx):
     reqs=[]; pg=ctx.new_page(); pg.set_viewport_size({'width':390,'height':844})
     pg.on('request',lambda r: 'challenges.cloudflare.com' in r.url and reqs.append(r.url)); pg.goto(BASE+'/contact',wait_until='load'); pg.wait_for_timeout(1500); pg.close()
     return not reqs, f'{len(reqs)} Turnstile requests before scrolling'
+@check('P03','bigask-20261207','No own-origin request fails (4xx/5xx) on any page at 390 (guards deleted/renamed assets)')
+def p03(pw,ctx):
+    bad=[]
+    for p in PAGES+['/tt-callers/privacy','/vel/terms']:
+        pg=ctx.new_page(); pg.on('response',lambda r: r.status>=400 and BASE in r.url and bad.append((p,r.status,r.url.replace(BASE,'')))); pg.goto(BASE+p,wait_until='networkidle'); pg.close()
+    return not bad, f'{len(bad)} failing own requests: {bad[:4]}'
+@check('P04','bigask-20261207','Every /assets and /images file referenced by a page, its CSS or its JS exists (HTTP 200) - guards asset cleanup')
+def p04(pw,ctx):
+    refs={}
+    def grab(src,origin):
+        for u in re.findall(r'["\'(=](/(?:assets|images)/[A-Za-z0-9_./%-]+\.(?:png|jpe?g|webp|gif|svg|css|js|woff2?|ico|json|webmanifest))',src): refs.setdefault(u,origin)
+    css=set()
+    for p in PAGES+['/tt-callers/privacy','/vel/terms','/404.html']:
+        s=html(pw,p) if not p.endswith('.html') else API.get(BASE+p).text(); grab(s,p)
+        css|=set(re.findall(r'href="(/assets/[^"?]+\.css)',s))
+    for c in sorted(css|{u for u in refs if u.endswith(('.js',))}):
+        grab(API.get(BASE+c).text(),c)
+    bad=[(o,u) for u,o in sorted(refs.items()) if API.get(BASE+u).status!=200]
+    return not bad, f'{len(refs)} referenced files checked, {len(bad)} missing: {bad[:4]}'
 def main():
     res=[]
     global API
