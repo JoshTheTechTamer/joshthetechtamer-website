@@ -57,7 +57,7 @@ assert [r['rating'] for r in json.loads((ROOT/'data/reviews.json').read_text())]
 assert 'backups' in (ROOT/'_config.yml').read_text()
 # Website Package page: linked from Rates and For Business; unapproved example sites stay hidden.
 pkg=(ROOT/'website-package.html').read_text();cfg=json.loads((ROOT/'data/site-config.json').read_text())
-for needed in ['$800','$400 deposit','$25','First month free, cancel anytime','billed monthly to your card through Stripe','good for 30 days from the date','sms:+15632610200','tel:+15632610200','Built by']:assert needed in pkg,needed
+for needed in ['$800','$400 deposit','$25','First month free.','billed monthly to your card through Stripe','good for 30 days from the date','sms:+15632610200','tel:+15632610200','Built by']:assert needed in pkg,needed
 assert ('mvp563.com' in pkg)==bool(cfg.get('show_mvp563_example')),'mvp563 example flag'
 assert ('hawknestmama.com' in pkg)==bool(cfg.get('show_hawknestmama_example')),'hawknestmama example flag'
 assert ('Hawk Nest Mama' in pkg)==bool(cfg.get('show_hawknestmama_example')),'hawknestmama example title'
@@ -83,7 +83,7 @@ css=(ROOT/'assets/website-package.css').read_text();wpjs=(ROOT/'assets/website-p
 wcopy=json.loads((ROOT/'data/website-package-copy.json').read_text())
 assert wcopy['hero_price_build']=='Only $800 to build & launch.' and wcopy['hero_kicker_lead']=='Like it?'
 kick=re.search(r'<p class="wp-kicker">(.*?)</p>',pkg,re.S).group(1)
-assert re.sub(r'<[^>]+>','',kick).split()==['Like','it?','Only','$800','to','build','&amp;','launch.','$25/month','hosting','&amp;','care,','first','month','free.'],kick
+assert re.sub(r'<[^>]+>','',kick).split()==['Like','it?','Only','$800','to','build','&amp;','launch.','Every','site','runs','on','the','$25/month','Care','Plan.','First','month','free.'],kick
 tl=re.search(r'<ol class="wp-tl" data-wp-timeline>(.*?)</ol>',pkg,re.S).group(1)
 assert tl.count('<li class="wp-tl-step')==5 and tl.count('class="wp-step-num"')==5
 assert re.findall(r'<h3>(.*?)</h3>',tl)==['A short call.','Build a free preview.','A fit check.','$800 to launch.','Go-live.'],'timeline headings'
@@ -102,19 +102,19 @@ assert 'generic mock-up, not a real business' in pkg
 feat=re.findall(r'<li class="wp-feat"[^>]*>.*?<h3>(.*?)</h3>',pkg,re.S)
 assert feat==['Looks great on phones and computers','One-tap call &amp; booking buttons','Google Maps &amp; reviews','Your own web address','Hosting with the Care Plan','One round of revisions'],feat
 assert not re.search(r'guarantee|fast[- ]loading|\d+% |#1 ',re.sub(r'<[^>]+>',' ',pkg.split('</head>')[1]),re.I),'no guarantees or invented stats'
-# polished "What costs extra" (wording kept) vs. plain "Without the Care Plan"
+# polished "What costs extra" vs. the Care Plan card
 ex=re.search(r'<article class="wp-mini wp-mini--extra".*?</article>',pkg,re.S).group()
-for t in ['Requested changes: $50/hour, with or without the Care Plan. This means new content, new pages, design changes, new services or prices, and new photos.','Website audits: $50/hour']:assert t in ex,t
+for t in ['Requested changes: $50/hour. This means new content, new pages, design changes, new services or prices, and new photos.','Website audits: $50/hour']:assert t in ex,t
 assert 'omain renewal' not in ex and 'billed to your account' not in pkg and 'pay it directly' not in pkg,'domain renewal lives on the Care Plan card only'
-assert '<li>I handle your yearly domain renewal</li>' in pkg and pkg.count('included in the $800 for the first year')==0 and '<li>Your domain stays yours, registered in your name</li>' in pkg and '<li>Hosting and your domain included</li>' in pkg and 'hosted free for the first year' not in pkg
+assert '<li>I handle your yearly domain renewal</li>' in pkg and pkg.count('included in the $800 for the first year')==0 and '<li>Your domain stays yours, registered in your name</li>' in pkg and '<li>Hosting and your domain are on the $25/month Care Plan</li>' in pkg and 'hosted free for the first year' not in pkg
 assert '<li>An email address at your own domain (like you@yourbusiness.com)</li>' in pkg
-assert '<li>An email address at your own domain (like you@yourbusiness.com) comes with the Care Plan</li>' in pkg
+assert '<li>An email address at your own domain (like you@yourbusiness.com) is on the $25/month Care Plan</li>' in pkg
 
 # Dec 3, 2026 FAQ expansion: visible details and FAQPage JSON-LD stay in lockstep.
 wp_faqs=re.findall(r'<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>',pkg,re.S)
 wp_faqs=[(' '.join(unescape(re.sub(r'<[^>]+>','',q)).split()),' '.join(unescape(re.sub(r'<[^>]+>','',a)).split())) for q,a in wp_faqs]
 assert [q for q,_ in wp_faqs][:4]==['What happens to the deposit?','Who owns the site?','Do I have to share my passwords?','Where is my site hosted?'],'existing four FAQs stay first and exact'
-assert ('Do you set up email with my domain?','Yes. An email address at your own domain (like you@yourbusiness.com) is included with the Care Plan.') in wp_faqs
+assert ('Do you set up email with my domain?','Yes. An email address at your own domain (like you@yourbusiness.com) is on the $25/month Care Plan.') in wp_faqs
 assert 'first year' not in pkg.lower()
 wp_ld=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',pkg,re.S).group(1))
 wp_faq_node=next(n for n in wp_ld['@graph'] if n.get('@type')=='FAQPage')
@@ -124,7 +124,13 @@ for page in ['website-package.html','rates.html','index.html']:assert not __impo
 # Oct 21, 2026 terms: no $120/year option, no promised hosting/Cloudflare/GitHub accounts or logins on the page
 for gone in ['$120','/year','GitHub','Cloudflare account','transferred to you']:assert gone not in re.sub(r'<script.*?</script>|<!--.*?-->','',pkg,flags=re.S),gone
 assert ex.count('<svg')==3 and 'border-box' in css
-plain=re.search(r'<article class="wp-mini wp-mini--plain".*?</article>',pkg,re.S).group();assert '<svg' not in plain and 'Without the Care Plan' in plain
+plain=re.search(r'<article class="wp-mini wp-mini--plain".*?</article>',pkg,re.S).group();assert '<svg' not in plain and 'Every site runs on the $25/month Care Plan' in plain and 'Without the Care Plan' not in plain
+assert 'cancel anytime' not in pkg and 'To cancel' not in pkg and 'cancel before the next billing date' not in pkg
+assert 'Easy Terms' not in pkg and 'easy terms' not in pkg
+assert pkg.count('Live in as little as 72 hours once you approve the design and send your photos and info')>=2
+assert 'Usually about 48 hours to go live' not in pkg
+assert 'Every site runs on the $25/month Care Plan. It' in pkg and 'how your site stays hosted, maintained, and your domain renewed' in pkg
+
 # motion: content is never hidden without JS; reduced motion shows everything still; tilt is mouse-only
 for sel,body in re.findall(r'([^{}]*)\{([^{}]*opacity:0[^{}]*)\}',css):
  if 'data-rv' in sel or 'wp-tl-card' in sel:assert sel.strip().startswith(('.wp-anim','.wp-tl-anim')),sel
