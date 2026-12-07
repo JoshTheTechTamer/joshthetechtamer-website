@@ -132,7 +132,7 @@ def r19(pw,ctx):
 def r20(pw,ctx):
     hits=[]
     for p in PAGES:
-        t=vis_text(html(pw,p)); hits+=[(p,h) for h in re.findall(r'.{0,30}(?:required Care Plan|Care Plan is (?:required|included)|Care Plan included).{0,20}',t,re.I)]
+        t=vis_text(html(pw,p))+' '+' '.join(re.findall(r'<script type="application/ld\+json">(.*?)</script>',html(pw,p),re.S)); hits+=[(p,h) for h in re.findall(r'.{0,30}(?:required Care Plan|Care Plan is (?:required|included)|Care Plan included).{0,20}',t,re.I)]
     return not hits, f'{hits[:3]}'
 @check('R21','e8fef16','Schema hours match the site: 8 AM-8 PM, Wednesday appointment setting only')
 def r21(pw,ctx):
