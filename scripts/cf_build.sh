@@ -9,4 +9,5 @@ for f in *; do
   esac
   cp -R "$f" dist/
 done
+python3 scripts/slim_dist.py dist
 echo "Built $(find dist -type f | wc -l) files into dist/"

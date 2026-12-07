@@ -264,7 +264,7 @@ for f in HTMLS():
  if f.name=='website-package.html':assert 'design.css' not in t and 'ds-hero' not in t,'showcase keeps its own layer';continue
  assert re.search(r'<link rel="stylesheet" href="/assets/design\.css\?v=[^"]+">',head) and re.search(r'<script src="/assets/design\.js\?v=[^"]+" defer></script>',head),('design layer',f.name)
  assert head.index('site.css')<head.index('design.css'),f.name
- assert 'family=Montserrat' in head,f.name
+ assert 'family=Montserrat' in head or "font-family:'Montserrat'" in head,f.name  # bigask 20261207: Montserrat may be self-hosted inline (same v31 files)
  # one dark hero band (first section), with decorative dots + stripe hidden from assistive tech
  first=re.search(r'<main[^>]*>\s*<section class="([^"]*)">(<span class="ds-deco" aria-hidden="true">)?',t)
  assert first and 'ds-hero' in first.group(1).split() and first.group(2),('hero band',f.name)
