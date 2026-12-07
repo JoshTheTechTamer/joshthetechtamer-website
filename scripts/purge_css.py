@@ -2,7 +2,9 @@
 nowhere (as a whole word) in any deployed HTML, any JS (site + Pages Functions), or data JSON, and no JS
 string builds it from a prefix. Rules with every selector dropped are removed; empty @media blocks too.
 usage: purge_css.py CORPUS_ROOT FUNCTIONS_DIR css1 [css2 ...]   (rewrites css files in place, prints report)"""
-import sys,os,re,tinycss2,json
+import sys,os,re,json
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),"vendor"))  # vendored tinycss2 1.5.1 + webencodings (BSD): Cloudflare build image has neither
+import tinycss2
 root,fdir,files=sys.argv[1],sys.argv[2],sys.argv[3:]
 corpus=''
 for base in (root,fdir):
