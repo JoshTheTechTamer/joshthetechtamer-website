@@ -106,7 +106,7 @@ assert not re.search(r'guarantee|fast[- ]loading|\d+% |#1 ',re.sub(r'<[^>]+>',' 
 ex=re.search(r'<article class="wp-mini wp-mini--extra".*?</article>',pkg,re.S).group()
 for t in ['Requested changes: $50/hour. This means new content, new pages, design changes, new services or prices, and new photos.','Website audits: $50/hour']:assert t in ex,t
 assert 'omain renewal' not in ex and 'billed to your account' not in pkg and 'pay it directly' not in pkg,'domain renewal lives on the Care Plan card only'
-assert '<li>I handle your yearly domain renewal</li>' in pkg and pkg.count('included in the $800 for the first year')==0 and '<li>Your domain stays yours, registered in your name</li>' in pkg and '<li>Hosting and your domain are on the $25/month Care Plan</li>' in pkg and 'hosted free for the first year' not in pkg
+assert '<li>After the first year, I handle your yearly domain renewal</li>' in pkg and pkg.count('included in the $800 for the first year')==0 and '<li>Your domain stays yours, registered in your name</li>' in pkg and '<li>Hosting is on the $25/month Care Plan</li>' in pkg  # Dec 7, 2026 (Josh, card t4835s21618): domain's first year is in the $800 build and 'hosted free for the first year' not in pkg
 assert '<li>An email address at your own domain (like you@yourbusiness.com)</li>' in pkg
 assert '<li>An email address at your own domain (like you@yourbusiness.com) is on the $25/month Care Plan</li>' in pkg
 
@@ -115,7 +115,7 @@ wp_faqs=re.findall(r'<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</det
 wp_faqs=[(' '.join(unescape(re.sub(r'<[^>]+>','',q)).split()),' '.join(unescape(re.sub(r'<[^>]+>','',a)).split())) for q,a in wp_faqs]
 assert [q for q,_ in wp_faqs][:4]==['What happens to the deposit?','Who owns the site?','Do I have to share my passwords?','Where is my site hosted?'],'existing four FAQs stay first and exact'
 assert ('Do you set up email with my domain?','Yes. An email address at your own domain (like you@yourbusiness.com) is on the $25/month Care Plan.') in wp_faqs
-assert 'first year' not in pkg.lower()
+assert pkg.lower().count('first year')>=4 and 'hosted free for the first year' not in pkg  # Dec 7, 2026: domain's first year is in the $800 (was: no 'first year' at all)
 wp_ld=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',pkg,re.S).group(1))
 wp_faq_node=next(n for n in wp_ld['@graph'] if n.get('@type')=='FAQPage')
 ld_pairs=[(q['name'],q['acceptedAnswer']['text']) for q in wp_faq_node['mainEntity']]
@@ -129,7 +129,7 @@ assert 'cancel anytime' not in pkg and 'To cancel' not in pkg and 'cancel before
 assert 'Easy Terms' not in pkg and 'easy terms' not in pkg
 assert pkg.count('Live in as little as 72 hours once you approve the design and send your photos and info')>=2
 assert 'Usually about 48 hours to go live' not in pkg
-assert 'Every site runs on the $25/month Care Plan. It' in pkg and 'how your site stays hosted, maintained, and your domain renewed' in pkg
+assert 'Every site runs on the $25/month Care Plan. It' in pkg and 'how your site stays hosted and maintained, and how your domain renewal is covered after the first year' in pkg  # Dec 7, 2026 domain wording
 
 # motion: content is never hidden without JS; reduced motion shows everything still; tilt is mouse-only
 for sel,body in re.findall(r'([^{}]*)\{([^{}]*opacity:0[^{}]*)\}',css):

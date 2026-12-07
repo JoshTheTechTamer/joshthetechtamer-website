@@ -169,6 +169,21 @@ def p04(pw,ctx):
         grab(API.get(BASE+c).text(),c)
     bad=[(o,u) for u,o in sorted(refs.items()) if API.get(BASE+u).status!=200]
     return not bad, f'{len(refs)} referenced files checked, {len(bad)} missing: {bad[:4]}'
+@check('D01','card t4835s21618 (Dec 7, 2026)','Domain wording: no text says the domain is on / comes with the Care Plan; the domain first year is in the $800 build')
+def d01(pw,ctx):
+    old_pats=[r'is on the \$25/month Care Plan', r'Hosting and your domain are on', r'how hosting and your domain stay in place', r'hosting and your web address stay in place', r'hosted, maintained, and your domain renewed']
+    bad=[];good=0;req=[]
+    for p in PAGES:
+        s=html(pw,p)
+        t=vis_text(s)+' '+' '.join(re.findall(r'<script type="application/ld\+json">(.*?)</script>',s,re.S))
+        for pat in old_pats:
+            for m in re.finditer(pat,t):
+                ctx_=t[max(0,m.start()-70):m.end()+10]
+                if pat.startswith('is on the') and re.search(r'(?:email address at your own domain \(like [^)]*\)|Hosting)\s*$',t[:m.start()]): continue   # email-address bullets and 'Hosting is on the Care Plan' are allowed
+                bad.append((p,m.group(0)))
+        good+=len(re.findall(r'first year is included in the \$800',t))
+        req+=[(p,m.group(0)) for m in re.finditer(r'required Care Plan|Care Plan is (?:required|included)|Care Plan included',t,re.I)]
+    return (not bad and good>0 and not req), f'old domain-on-Care-Plan phrases: {bad[:6]}; "first year is included in the $800" x{good}; required/included Care Plan: {req[:2]}'
 def main():
     res=[]
     global API
